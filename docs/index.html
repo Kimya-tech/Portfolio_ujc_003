@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hydrant Asset Explorer | Trois-Rivières demo</title>
+  <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/light/main.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://js.arcgis.com/4.31/"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">Hydrant Asset Explorer</span>
+      <span class="brand-sub">Fire hydrants of Trois-Rivières, QC · source: city Excel register</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-reset" class="btn btn-ghost" type="button">Reset filters</button>
+      <button id="btn-export" class="btn btn-primary" type="button">Export CSV</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <section class="kpis" aria-label="Summary">
+        <div class="kpi"><span class="kpi-label">Hydrants shown</span><span id="kpi-count" class="kpi-value">–</span></div>
+        <div class="kpi"><span class="kpi-label">Median age</span><span id="kpi-median" class="kpi-value">–</span></div>
+        <div class="kpi"><span class="kpi-label">75 years and over</span><span id="kpi-old" class="kpi-value kpi-alert">–</span></div>
+        <div class="kpi"><span class="kpi-label">Unknown model</span><span id="kpi-unknown" class="kpi-value">–</span></div>
+      </section>
+
+      <section class="block">
+        <h2>Filters</h2>
+        <label class="field-label" for="f-district">District</label>
+        <select id="f-district" class="field"><option value="">All districts</option></select>
+
+        <label class="field-label" for="f-maker">Manufacturer</label>
+        <select id="f-maker" class="field"><option value="">All manufacturers</option></select>
+
+        <span class="field-label">Age class</span>
+        <div id="f-age" class="seg seg-wrap" role="group" aria-label="Age class"></div>
+
+        <span class="field-label">Outlets</span>
+        <div id="f-outlets" class="seg" role="group" aria-label="Outlets"></div>
+      </section>
+
+      <section class="block">
+        <h2>By age class</h2>
+        <div id="chart-age" class="bars"></div>
+      </section>
+
+      <section class="block">
+        <h2>By district <span class="hint">click a bar to filter</span></h2>
+        <div id="chart-district" class="bars"></div>
+      </section>
+
+      <section class="block">
+        <h2>Oldest in current view <span id="list-count" class="hint"></span></h2>
+        <ol id="asset-list" class="asset-list"></ol>
+      </section>
+
+      <footer class="credits">
+        Demo by Jules Cheryl UMM. Data: Ville de Trois-Rivières, Données Québec (CC-BY 4.0), as of Nov. 2026.
+        Built with the ArcGIS Maps SDK for JavaScript.
+      </footer>
+    </aside>
+
+    <div id="map" class="map" aria-label="Map of hydrants"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
