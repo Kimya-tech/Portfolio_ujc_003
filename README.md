@@ -1,5 +1,7 @@
 # Hydrant Asset Explorer: Excel to interactive ArcGIS map (demo)
 
+**Live demo:** https://kimya-tech.github.io/hydrant-asset-explorer/
+
 Portfolio demo for the Upwork offer "Excel Data Integration and Interactive Map Visualization".
 It reproduces the client's workflow on real open data: an Excel asset register, a Python
 script that checks it and turns it into a map layer, and a web app built with the ArcGIS Maps SDK
