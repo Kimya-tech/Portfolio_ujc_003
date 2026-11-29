@@ -2,10 +2,12 @@
 
 **Live demo:** https://kimya-tech.github.io/hydrant-asset-explorer/
 
-Portfolio demo for the Upwork offer "Excel Data Integration and Interactive Map Visualization".
-It reproduces the client's workflow on real open data: an Excel asset register, a Python
-script that checks it and turns it into a map layer, and a web app built with the ArcGIS Maps SDK
-for JavaScript (map, search, filters, KPIs, charts, list, CSV export).
+A portfolio project by Jules Cheryl UMM, GIS consultant, built to show how an asset register
+kept in Excel becomes an interactive map that people can search, filter and analyze. It runs
+on real open data: an Excel asset register, a Python script that checks it and turns it into
+a map layer, and a web app built with the ArcGIS Maps SDK for JavaScript (map, search, filters,
+KPIs, charts, list, CSV export). The same approach applies to any asset inventory: water and
+sewer networks, street lights, signs, buildings or equipment.
 
 Data: Ville de Trois-Rivières, fire hydrants and electoral districts, Données Québec, CC-BY 4.0,
 downloaded on 2026-11-28 (4,947 hydrants).
@@ -15,7 +17,7 @@ downloaded on 2026-11-28 (4,947 hydrants).
 | Folder | Contents |
 |---|---|
 | `data_source/` | Raw GeoJSON from Données Québec |
-| `excel/` | `hydrant_register.xlsx` (the "client" register) and `qa_report.csv` |
+| `excel/` | `hydrant_register.xlsx` (the sample asset register) and `qa_report.csv` |
 | `scripts/` | `build_excel_register.py`, `excel_to_geojson.py`, `take_screenshots.py` |
 | `docs/` | The app (served by GitHub Pages): `index.html`, `app.js`, `style.css`, `data/` |
 
