@@ -9,9 +9,10 @@ require([
   "esri/widgets/Expand",
   "esri/widgets/Home",
   "esri/widgets/ScaleBar",
+  "esri/geometry/Extent",
   "esri/geometry/support/webMercatorUtils",
   "esri/core/reactiveUtils"
-], (Map, MapView, Basemap, TileLayer, GeoJSONLayer, Search, Legend, Expand, Home, ScaleBar, webMercatorUtils, reactiveUtils) => {
+], (Map, MapView, Basemap, TileLayer, GeoJSONLayer, Search, Legend, Expand, Home, ScaleBar, Extent, webMercatorUtils, reactiveUtils) => {
 
   const AGE_CLASSES = [
     { value: "Under 25 years", color: "#1f78b4" },
@@ -27,6 +28,8 @@ require([
   new URLSearchParams(location.search).forEach((value, key) => { if (key in state) state[key] = value; });
   let allFeatures = [];
   let layerView = null;
+  let zoomedDistrict = "";
+  const HOME = { center: [-72.585, 46.36], zoom: 12 };
 
   // ---------- Map ----------
   const basemap = new Basemap({
@@ -85,8 +88,8 @@ require([
   const view = new MapView({
     container: "map",
     map,
-    center: [-72.585, 46.36],
-    zoom: 12,
+    center: HOME.center,
+    zoom: HOME.zoom,
     constraints: { minZoom: 9, maxZoom: 19, rotationEnabled: false },
     popup: { dockEnabled: true, dockOptions: { position: "top-right", breakpoint: false, buttonEnabled: false } }
   });
@@ -141,9 +144,33 @@ require([
     }
     syncControls();
     refreshPanel();
+    if (allFeatures.length && state.district !== zoomedDistrict) {
+      zoomedDistrict = state.district;
+      zoomToFiltered();
+    }
     // Keep the filters in the URL so a filtered view can be shared as a link.
     const params = new URLSearchParams(Object.entries(state).filter(([, v]) => v));
     history.replaceState(null, "", params.toString() ? `?${params}` : location.pathname);
+  }
+
+  // When the district changes, frame the matching assets (or go back to the whole city).
+  function zoomToFiltered() {
+    view.closePopup();
+    if (!state.district) {
+      view.goTo(HOME, { duration: 800 }).catch(() => {});
+      return;
+    }
+    let shown = allFeatures.filter(f => matches(f.properties));
+    if (!shown.length) shown = allFeatures.filter(f => f.properties.district === state.district);
+    if (!shown.length) return;
+    const xs = shown.map(f => f.geometry.coordinates[0]);
+    const ys = shown.map(f => f.geometry.coordinates[1]);
+    const extent = new Extent({
+      xmin: Math.min(...xs), ymin: Math.min(...ys), xmax: Math.max(...xs), ymax: Math.max(...ys),
+      spatialReference: { wkid: 4326 }
+    });
+    const target = shown.length === 1 ? { target: extent.center, zoom: 17 } : extent.expand(1.15);
+    view.goTo(target, { duration: 800 }).catch(() => {});
   }
 
   function buildSegmented(container, options, key, withSwatch) {
