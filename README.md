@@ -1,6 +1,6 @@
 # Hydrant Asset Explorer: Excel to interactive ArcGIS map (demo)
 
-**Live demo:** https://kimya-tech.github.io/hydrant-asset-explorer/
+**Live demo:** https://kimya-tech.github.io/Portfolio_ujc_003/
 
 A portfolio project by Jules Cheryl UMM, GIS consultant, built to show how an asset register
 kept in Excel becomes an interactive map that people can search, filter and analyze. It runs
